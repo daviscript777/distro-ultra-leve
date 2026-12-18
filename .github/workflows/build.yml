@@ -1,0 +1,52 @@
+name: Build ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Liberar espaço em disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Compilar a ISO (dentro de um container Debian 12)
+        run: |
+          mkdir -p out
+          docker run --rm --privileged -v "$PWD":/work -w /work debian:bookworm bash build.sh
+
+      - name: Enviar a ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: leveos-iso
+          path: |
+            out/*.iso
+            out/*.sha256
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Enviar o log do build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: out/build.log
+          if-no-files-found: ignore
+
+      - name: Publicar no Releases (só quando criar uma tag vX)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.iso
+            out/*.sha256
