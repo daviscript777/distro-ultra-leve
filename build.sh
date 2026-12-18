@@ -15,7 +15,7 @@ apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools
 
 echo "==> Conferindo quais pacotes existem no Debian 12 i386"
 dpkg --add-architecture i386
-echo "deb http://deb.debian.org/debian bookworm main contrib non-free non-free-firmware" \
+echo "deb [signed-by=/usr/share/keyrings/debian-archive-keyring.gpg] http://deb.debian.org/debian bookworm contrib non-free non-free-firmware" \
   > /etc/apt/sources.list.d/extra.list
 apt-get update -qq
 
