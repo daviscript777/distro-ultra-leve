@@ -43,7 +43,7 @@ lb config \
   --iso-application "LeveOS" \
   --iso-publisher "LeveOS" \
   --image-name "leveos" \
-  --bootappend-live "boot=live components quiet locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Sao_Paulo"
+  --bootappend-live "boot=live components nomodeset nosplash locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Sao_Paulo"
 
 echo "==> Copiando personalizações"
 cp -a "$WORK/overlay/hooks" config/
