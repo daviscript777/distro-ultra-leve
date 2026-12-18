@@ -1,0 +1,25 @@
+#!/bin/sh
+# Baixa o tema Mint-Y e os ícones do repositório oficial do Linux Mint.
+# Se falhar, o sistema continua funcionando com o tema padrão.
+set -u
+POOL="http://packages.linuxmint.com/pool/main/m"
+
+fetch() { # $1 = pasta no pool, $2 = prefixo do pacote
+  f=$(curl -fsSL --max-time 60 "$POOL/$1/" | grep -oE "$2_[^\"<>/ ]+_all\.deb" | sort -uV | tail -n 1)
+  if [ -z "$f" ]; then echo "AVISO: $2 não encontrado no repositório do Mint"; return 0; fi
+  if curl -fsSL --max-time 300 -o "/tmp/$f" "$POOL/$1/$f" && dpkg -x "/tmp/$f" /; then
+    echo "OK: $f instalado"
+  else
+    echo "AVISO: falha ao instalar $f"
+  fi
+  rm -f "/tmp/$f"
+}
+
+fetch mint-themes mint-themes
+fetch mint-y-icons mint-y-icons
+fetch mint-x-icons mint-x-icons
+
+for d in /usr/share/icons/Mint-Y /usr/share/icons/Mint-X; do
+  [ -d "$d" ] && gtk-update-icon-cache -f "$d" >/dev/null 2>&1
+done
+exit 0

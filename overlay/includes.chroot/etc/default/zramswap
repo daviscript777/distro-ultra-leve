@@ -1,0 +1,4 @@
+# zram-tools: swap comprimida na RAM
+ALGO=lz4
+PERCENT=50
+PRIORITY=100

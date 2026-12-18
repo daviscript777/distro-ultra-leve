@@ -1,0 +1,89 @@
+# --- base / boot ---
+sudo
+locales
+console-setup
+keyboard-configuration
+curl
+wget
+ca-certificates
+nano
+less
+htop
+bash-completion
+usbutils
+pciutils
+# --- vídeo / entrada ---
+xserver-xorg
+xinit
+x11-xserver-utils
+x11-xkb-utils
+xkb-data
+dbus-x11
+# --- desktop leve (XFCE com visual Mint) ---
+lightdm
+lightdm-gtk-greeter
+xfce4-session
+xfwm4
+xfce4-panel
+xfdesktop4
+xfce4-settings
+xfce4-appfinder
+xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
+xfce4-power-manager
+xfce4-power-manager-plugins
+xfce4-notifyd
+xfce4-terminal
+xfce4-taskmanager
+xfce4-screenshooter
+thunar
+thunar-volman
+thunar-archive-plugin
+file-roller
+mousepad
+ristretto
+policykit-1-gnome
+gvfs
+gvfs-backends
+udisks2
+ntfs-3g
+exfatprogs
+xdg-utils
+xdg-user-dirs
+desktop-file-utils
+shared-mime-info
+# --- tema / ícones / fontes ---
+adwaita-icon-theme
+gtk2-engines-murrine
+gtk2-engines-pixbuf
+librsvg2-common
+libgtk-3-bin
+fonts-dejavu-core
+fonts-liberation
+fonts-noto-core
+# --- rede / som ---
+network-manager
+network-manager-gnome
+wpasupplicant
+pulseaudio
+pavucontrol
+alsa-utils
+# --- firmwares (wifi etc.) ---
+firmware-linux-free
+firmware-misc-nonfree
+firmware-realtek
+firmware-atheros
+firmware-iwlwifi
+firmware-brcm80211
+# --- RAM comprimida (ajuda MUITO em PC com 2 GB) ---
+zram-tools
+# --- suporte a .deb e gerenciador gráfico ---
+gdebi
+synaptic
+gparted
+# --- apps ---
+firefox-esr
+firefox-esr-l10n-pt-br
+parole
+abiword
+gnumeric
